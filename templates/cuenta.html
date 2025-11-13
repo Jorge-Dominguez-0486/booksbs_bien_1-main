@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Cuenta</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="account-page">
+
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-icon">&#9776;</label>
+    <nav class="menu-sidebar">
+        <ul>
+            {% if user.is_staff %}
+                <li style="background-color: #2c3e50; border-left: 5px solid #f1c40f;">
+                    <a href="{% url 'dash_ver_pedidos' %}" style="color: #fff;">⚙️ Ir al Panel Admin</a>
+                </li>
+            {% endif %}
+            
+            <li><a href="{% url 'index' %}">Inicio</a></li>
+            <li><a href="{% url 'proximos' %}">Proximos libros</a></li>
+
+            <li class="menu-item-has-children">
+                <a href="{% url 'bookstore' %}">Book Store ▾</a>
+                <ul class="submenu">
+                    <li><a href="{% url 'bookstore' %}">Ver Todo</a></li>
+                    <li><a href="{% url 'bookstore' %}?genero_id=1">Teología</a></li>
+                    <li><a href="{% url 'bookstore' %}?genero_id=2">Estudios Bíblicos</a></li>
+                    <li><a href="{% url 'bookstore' %}?genero_id=3">Devocionales</a></li>
+                    <li><a href="{% url 'bookstore' %}?genero_id=4">Biografías</a></li>
+                </ul>
+            </li>
+
+            <li><a href="{% url 'mis_libros' %}">Mis Libros</a></li>
+            <li><a href="{% url 'cuenta' %}">Mi Cuenta</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-container">
+
+        <header class="main-header">
+            <h1>Books BS</h1>
+        </header>
+
+        <main class="content">
+            
+            <div class="profile-card">
+                <div class="profile-icon-area">
+                    <div class="icon-head"></div>
+                    <div class="icon-body"></div>
+                </div>
+
+                <div class="profile-details-area">
+                    
+                    <p>
+                        Nombre:
+                        <span class="user-data" id="user-name">{{ user.first_name }}</span>
+                    </p>
+                    
+                    <p>
+                        Correo:
+                        <span class="user-data" id="user-email">{{ user.email }}</span>
+                    </p>
+                    
+                    <p>
+                        Libros Adquiridos:
+                        <span class="user-data" id="user-book-count">{{ conteo_libros }}</span>
+                    </p>
+
+                    <form action="{% url 'logout' %}" method="POST" class="logout-form">
+                        {% csrf_token %}
+                        <button type="submit" class="logout-btn">Cerrar Sesión</button>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+        
+        <footer class="main-footer">
+            Dominguez Ortiz Jorge Luis 5°J | Construye Aplicaciones Web
+        </footer>
+
+    </div>
+    
+</body>
+</html>
